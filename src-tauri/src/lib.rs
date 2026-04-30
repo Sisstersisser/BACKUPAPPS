@@ -15,9 +15,22 @@ use error::AppError;
 
 struct DbConn(Mutex<Connection>);
 
-fn db_path(app: &tauri::AppHandle) -> String {
-    let data_dir = app.path().app_data_dir()
-        .unwrap_or_else(|_| std::path::PathBuf::from("."));
+fn db_path(_app: &tauri::AppHandle) -> String {
+    // Store the DB next to the binary/AppImage so it lives on the USB drive.
+    // AppImage sets $APPIMAGE to the real .AppImage file path; use its parent dir.
+    // For plain binaries use current_exe's parent dir.
+    let base = if let Ok(appimage) = std::env::var("APPIMAGE") {
+        std::path::PathBuf::from(appimage)
+            .parent()
+            .map(|p| p.to_path_buf())
+            .unwrap_or_else(|| std::path::PathBuf::from("."))
+    } else {
+        std::env::current_exe()
+            .ok()
+            .and_then(|p| p.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."))
+    };
+    let data_dir = base.join("data");
     std::fs::create_dir_all(&data_dir).ok();
     data_dir.join("backups.db").to_string_lossy().to_string()
 }
