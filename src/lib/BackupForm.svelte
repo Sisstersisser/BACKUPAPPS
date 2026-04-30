@@ -6,12 +6,19 @@
 
   const isEdit = $derived(!!backup);
 
-  let name = $state(backup?.name ?? '');
-  let sourcePath = $state(backup?.source_path ?? '');
-  let destinationPath = $state(backup?.destination_path ?? '');
-  let os = $state(backup?.os ?? '');
-  let versionLimit = $state(backup?.version_history_limit ?? 5);
-  let exclusions = $state(backup?.exclusions?.join('\n') ?? 'node_modules\n.git\n*.DS_Store\n__pycache__\n.env');
+  // Snapshot prop at creation time for form field initialization
+  function init(field, fallback) {
+    return backup ? (backup[field] ?? fallback) : fallback;
+  }
+
+  let name = $state(init('name', ''));
+  let sourcePath = $state(init('source_path', ''));
+  let destinationPath = $state(init('destination_path', ''));
+  let os = $state(init('os', ''));
+  let versionLimit = $state(init('version_history_limit', 5));
+  let exclusions = $state(
+    backup?.exclusions?.length ? backup.exclusions.join('\n') : 'node_modules\n.git\n*.DS_Store\n__pycache__\n.env'
+  );
   let saving = $state(false);
   let drives = $state([]);
   let detectedDrive = $state(null);
@@ -61,7 +68,7 @@
   }
 </script>
 
-<div role="dialog" aria-modal="true" aria-label="Backup form" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" onclick={onCancel} onkeydown={(e) => e.key === 'Escape' && onCancel()}>
+<div role="dialog" aria-modal="true" aria-label="Backup form" tabindex="-1" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" onclick={onCancel} onkeydown={(e) => e.key === 'Escape' && onCancel()}>
   <div class="card w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-xl" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()} role="presentation">
     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">

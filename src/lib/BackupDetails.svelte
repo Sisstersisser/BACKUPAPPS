@@ -61,6 +61,7 @@
           {#if contextMenuOpen}
             <div
               role="menu"
+              tabindex="-1"
               aria-label="Backup options menu"
               class="absolute right-0 top-9 w-44 card shadow-lg z-10 py-1 text-sm"
               onclick={(e) => e.stopPropagation()}

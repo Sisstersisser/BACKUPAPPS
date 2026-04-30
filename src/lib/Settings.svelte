@@ -36,7 +36,7 @@
   }
 </script>
 
-<div role="dialog" aria-modal="true" aria-label="Settings" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" onclick={onClose} onkeydown={(e) => e.key === 'Escape' && onClose()}>
+<div role="dialog" aria-modal="true" aria-label="Settings" tabindex="-1" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" onclick={onClose} onkeydown={(e) => e.key === 'Escape' && onClose()}>
   <div class="card w-full max-w-md shadow-xl" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()} role="presentation">
     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">Settings</h2>
