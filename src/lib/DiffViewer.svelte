@@ -1,11 +1,11 @@
 <script>
+  import { untrack } from 'svelte';
   import { pickFolder } from './api.js';
 
   let { diff, onConfirm, onCancel } = $props();
 
-  // Copy entries from prop at creation time so each row has independent action state
-  const initialEntries = diff?.entries?.map(e => ({ ...e })) ?? [];
-  let entries = $state(initialEntries);
+  // untrack: intentionally snapshot diff entries once at mount for independent row state
+  let entries = $state(untrack(() => diff?.entries?.map(e => ({ ...e })) ?? []));
 
   const deletions = $derived(entries.filter(e => e.kind === 'deleted'));
   const changes = $derived(entries.filter(e => e.kind !== 'deleted'));

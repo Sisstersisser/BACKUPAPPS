@@ -1,23 +1,19 @@
 <script>
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { pickFolder, detectDrives, detectOs } from './api.js';
 
   let { backup = null, onSave, onCancel } = $props();
 
   const isEdit = $derived(!!backup);
 
-  // Snapshot prop at creation time for form field initialization
-  function init(field, fallback) {
-    return backup ? (backup[field] ?? fallback) : fallback;
-  }
-
-  let name = $state(init('name', ''));
-  let sourcePath = $state(init('source_path', ''));
-  let destinationPath = $state(init('destination_path', ''));
-  let os = $state(init('os', ''));
-  let versionLimit = $state(init('version_history_limit', 5));
+  // untrack: intentionally snapshot prop values once at mount, not reactive
+  let name = $state(untrack(() => backup?.name ?? ''));
+  let sourcePath = $state(untrack(() => backup?.source_path ?? ''));
+  let destinationPath = $state(untrack(() => backup?.destination_path ?? ''));
+  let os = $state(untrack(() => backup?.os ?? ''));
+  let versionLimit = $state(untrack(() => backup?.version_history_limit ?? 5));
   let exclusions = $state(
-    backup?.exclusions?.length ? backup.exclusions.join('\n') : 'node_modules\n.git\n*.DS_Store\n__pycache__\n.env'
+    untrack(() => backup?.exclusions?.length ? backup.exclusions.join('\n') : 'node_modules\n.git\n*.DS_Store\n__pycache__\n.env')
   );
   let saving = $state(false);
   let drives = $state([]);
