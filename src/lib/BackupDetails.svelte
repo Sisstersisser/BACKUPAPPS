@@ -50,6 +50,7 @@
         <!-- Context menu button -->
         <div class="relative">
           <button
+            aria-label="More options"
             onclick={(e) => { e.stopPropagation(); contextMenuOpen = !contextMenuOpen; }}
             class="w-8 h-8 flex items-center justify-center rounded-md text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
           >
@@ -59,8 +60,11 @@
           </button>
           {#if contextMenuOpen}
             <div
+              role="menu"
+              aria-label="Backup options menu"
               class="absolute right-0 top-9 w-44 card shadow-lg z-10 py-1 text-sm"
               onclick={(e) => e.stopPropagation()}
+              onkeydown={(e) => e.key === 'Escape' && closeMenu()}
             >
               <button onclick={() => { onEdit(b); closeMenu(); }}
                       class="w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2">

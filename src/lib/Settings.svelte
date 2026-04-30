@@ -36,11 +36,11 @@
   }
 </script>
 
-<div class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" onclick={onClose}>
-  <div class="card w-full max-w-md shadow-xl" onclick={(e) => e.stopPropagation()}>
+<div role="dialog" aria-modal="true" aria-label="Settings" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" onclick={onClose} onkeydown={(e) => e.key === 'Escape' && onClose()}>
+  <div class="card w-full max-w-md shadow-xl" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()} role="presentation">
     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
       <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">Settings</h2>
-      <button onclick={onClose} class="btn-ghost p-1.5">
+      <button aria-label="Close settings" onclick={onClose} class="btn-ghost p-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
         </svg>

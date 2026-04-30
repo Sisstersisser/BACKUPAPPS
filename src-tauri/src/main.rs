@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    backup_app_scaffold_lib::run()
+    backup_app_lib::run()
 }
